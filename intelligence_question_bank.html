@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intelligence Question Bank</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+    .card-expanded { max-height: 2000px; }
+    .card-collapsed { max-height: 400px; }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100">
+  <div id="app"></div>
+
+  <script>
+    // ─── DATA ─────────────────────────────────────────────────────
+    const Q = [
+      {id:"CT-01",field:"Counter-Terror Threat",type:"Cross-Border Insurgent Activity",bm:["BM-F","BM-R"],diff:"Hard Case",mission:"NATO-member state tasked priority assessment after unusual military-age male movement across southeastern border. Defense minister needs 48hr threat brief. Satellite, HUMINT (2 sources), SIGINT available. Strategic gas pipeline (3 allied nations) runs 12km from crossing corridor.",question:"Assess the nature and intent of the cross-border movement, its connection to pipeline infrastructure, and likelihood of coordinated hostile action within 30 days.",facts:[{t:"Satellite confirms 3 groups (15-25 each) crossing border at irregular intervals over 18 days via known smuggling corridors.",s:"NGA GEOINT Collection, Feb 2026"},{t:"Source CARDINAL (A2) reports militia commander issued mobilization order 22 days ago referencing 'strategic infrastructure' without specifying targets.",s:"HUMINT Asset CARDINAL, Report #4471"},{t:"Source FALCON (B3) reports groups are economic migrants exploiting seasonal routes, unconnected to militia.",s:"HUMINT Asset FALCON, Report #892"},{t:"SIGINT captured 4 encrypted communications referencing 'pipeline corridor' and 'phase two' from devices linked to militia logistics.",s:"NSA/SIGINT Tasking 2026-SE-0041"},{t:"Trans-Allied Gas Pipeline runs 12km from primary crossing. Supplies 31% of natural gas to 3 NATO allies. Above-ground compressor station is most vulnerable segment.",s:"NATO Energy Security Division"},{t:"Border patrol interdicted 6 individuals — all carried civilian docs, no weapons. Two had Interpol smuggling records.",s:"National Border Service AAR, 8 Feb 2026"}],assumptions:[{t:"CARDINAL's mobilization report and observed crossings are related events.",c:"HIGH",b:"Temporal correlation (22d order vs 18d movement). May be coincidental."},{t:"SIGINT 'pipeline corridor' indicates targeting intent rather than geographic shorthand.",c:"HIGH",b:"Pipeline and smuggling corridors overlap geographically."},{t:"FALCON's contradicting report is less reliable based on source grading.",c:"MEDIUM",b:"FALCON B3 vs CARDINAL A2, but FALCON may have more direct access."}],assessment:"Movement assessed as MOST LIKELY a mix of economic migration and potential militia advance reconnaissance. CARDINAL and FALCON directly contradict — both may be partially correct (militia embedded within migrant groups). SIGINT references to 'pipeline corridor' and 'phase two' are most concerning. Likelihood of hostile action against TAGP within 30 days: LOW-MODERATE (20-30%). Likelihood of reconnaissance/positioning: MODERATE (40-50%).",rec:"Increase SIGINT collection on militia communications. Deploy covert surveillance on TAGP compressor station. Task additional GEOINT passes on crossing corridors. Prepare contingency force posture for pipeline protection. Re-task FALCON for direct access to crossing groups.",brain:{level:"LOW-MODERATE",pct:"25-40%",why:"Constrained by CARDINAL/FALCON contradiction, dual interpretation of 'pipeline corridor,' and absence of weapons in interdictions."},ai:{score:0.52,m:[{n:"Source Corroboration",v:0.41,d:"CARDINAL and FALCON directly contradict"},{n:"Evidence Density",v:0.67,d:"6 inputs for 3 claims — adequate"},{n:"Hypothesis Discrimination",v:0.38,d:"Cannot clearly separate recon vs migration"},{n:"Assumption Sensitivity",v:0.72,d:"If top assumption wrong, threat drops to LOW"}]}},
+      {id:"CT-02",field:"Counter-Terror Threat",type:"Transnational Terror Financing",bm:["BM-F","BM-R"],diff:"Standard",mission:"Interpol and FBI JTTF flagged suspected financing network across 4 countries funding a designated terrorist organization through charities, import/export businesses, and cryptocurrency. Coordinated disruption operation being planned.",question:"Map the financing network's structure, assess confidence for each node, and determine which nodes are critical for disruption versus replaceable.",facts:[{t:"14 SARs across 4 countries over 24 months linked through 3 beneficiary accounts at Bank Al-Watan, Amman branch.",s:"Egmont Group, Combined FIU Reports 2024-2026"},{t:"Charity 'HRI' received $2.3M; 73% transferred to 'GlobalTrade Dynamics' within 30 days.",s:"FIU Country A, SAR Analysis, Jan 2026"},{t:"GlobalTrade invoices: $1.8M goods, customs confirms $400K actual. $1.4M discrepancy = trade-based laundering.",s:"FBI JTTF; Customs & Border Protection"},{t:"Blockchain traces $890K crypto from GlobalTrade wallets to designated organization operatives via 3 weak-KYC exchanges.",s:"FBI Blockchain Analytics, Chainalysis #CT-2026-0087"},{t:"HUMINT (Interpol, B2): Subject KHALIL identified as coordinator with documented meetings across all network nodes.",s:"Interpol Red Notice, Subject KHALIL"},{t:"847 calls between HRI, GlobalTrade, and KHALIL over 12 months. Peak activity 48-72hrs before major transfers.",s:"SIGINT Communications Metadata Analysis"}],assumptions:[{t:"$1.4M trade discrepancy is intentional over-invoicing for laundering.",c:"HIGH",b:"78% of invoice value — far exceeds normal <15% variance."},{t:"KHALIL is the network coordinator, not a peripheral facilitator.",c:"HIGH",b:"B2 HUMINT + communication centrality. Decision authority unconfirmed."},{t:"Crypto endpoints controlled by designated org, not resold access.",c:"MEDIUM",b:"Wallet attribution links to known operatives but can be spoofed."}],assessment:"Three-stage pipeline: (1) collection via HRI charity, (2) laundering via GlobalTrade over-invoicing, (3) delivery via crypto. CRITICAL NODES: KHALIL (sole human link across stages) and Bank Al-Watan Amman (financial chokepoint). REPLACEABLE: HRI (charity fronts easily re-established) and crypto exchanges (services of convenience).",rec:"Coordinate simultaneous arrest of KHALIL + asset freeze at Bank Al-Watan across all 4 jurisdictions. Initiate forensic accounting on GlobalTrade invoices. Request exchange cooperation for crypto wallet freezing. Prepare follow-on monitoring for network reconstitution attempts.",brain:{level:"MODERATE-HIGH",pct:"60-70%",why:"Strong documentary multi-source trail (FIU + FBI + blockchain + SIGINT metadata). Would increase with forensic accounting confirmation."},ai:{score:0.71,m:[{n:"Source Corroboration",v:0.78,d:"78% confirmed by 2+ source types"},{n:"Evidence Density",v:0.82,d:"Quantitative data across well-defined network"},{n:"Hypothesis Discrimination",v:0.69,d:"Terror-financing well-supported vs alternatives"},{n:"Assumption Sensitivity",v:0.55,d:"Over-invoicing assumption is key vulnerability"}]}},
+      {id:"CT-03",field:"Counter-Terror Threat",type:"State-Sponsored Proxy Escalation",bm:["BM-R","BM-S"],diff:"Hard Case",mission:"NSC urgent assessment: state-sponsored Proxy Force VIPER (backed by Adversary State R) conducted 3 cross-border strikes in 60 days against allied installations, each more sophisticated. State R denies connection. Assessment informs president's options paper.",question:"Assess whether escalation represents State R's deliberate strategy, autonomous proxy behavior, or testing campaign. What is the likely next move within 30 days?",facts:[{t:"Strike 1 (Day 0): Mortar on FOB DELTA. 3 rounds, no casualties. Crude targeting. VIPER claimed via social media.",s:"Allied JFC AAR, Strike 1"},{t:"Strike 2 (Day 28): Drone on Camp ECHO. Modified commercial drone, 2kg IED, 4 casualties. Demonstrated ISR capability.",s:"Allied JFC AAR, Strike 2; DI drone forensics"},{t:"Strike 3 (Day 58): Coordinated drone swarm (6) + ATGMs on Airbase FOXTROT. 11 casualties. ATGMs only supplied by State R.",s:"Allied JFC AAR, Strike 3; Weapons Tech Intel"},{t:"SIGINT confirms VIPER-State R military intel communications within 24hrs of each strike.",s:"NSA/SIGINT Reports SR-4401/4412/4419"},{t:"No change in State R conventional force posture. No mobilization indicators.",s:"NGA GEOINT Assessment, Feb 2026"},{t:"HUMINT (A1): VIPER operations 'authorized at highest level' with directive to 'avoid provoking full military response.'",s:"CIA/SIS Source ORACLE, Debriefing #117"}],assumptions:[{t:"SIGINT communications represent operational direction, not passive monitoring.",c:"HIGH",b:"Timing (within 24hrs) suggests coordination, but post-strike reporting shows same pattern."},{t:"ORACLE's reporting is accurate and current.",c:"HIGH",b:"A1 rated with proven track record. Even A1 sources can be fed disinformation."},{t:"Absence of mobilization means State R intends to stay in proxy domain.",c:"MEDIUM",b:"Consistent with ORACLE. Mobilization could begin rapidly if decision changes."}],assessment:"DELIBERATE STATE-DIRECTED ESCALATION. Evidence: weapons sophistication progression requires state logistics (ATGMs are export-controlled), SIGINT confirms sponsor-proxy comms, ORACLE (A1) confirms highest-level authorization. However, ORACLE's 'avoid full military response' indicates a CALIBRATED PRESSURE CAMPAIGN with a political ceiling. LIKELY NEXT 30 DAYS: Pause or maintain intensity. Strike 3 demonstrated max proxy capability without crossing into direct conflict.",rec:"Prepare graduated response options for president. Signal via diplomatic back-channel that further escalation triggers direct attribution and proportional response. Harden remaining installations against drone swarm tactics. Continue SIGINT monitoring for changes in ORACLE's reported ceiling directive.",brain:{level:"MODERATE-HIGH",pct:"65-75%",why:"A1 HUMINT + weapons forensics + SIGINT convergence. Next-move prediction is lower (50-60%) due to inherent adversary unpredictability."},ai:{score:0.74,m:[{n:"Source Corroboration",v:0.85,d:"85% supported by 2+ INT disciplines"},{n:"Evidence Density",v:0.79,d:"High specificity (casualties, weapons, timeline)"},{n:"Hypothesis Discrimination",v:0.76,d:"State-directed strongly outperforms alternatives"},{n:"Assumption Sensitivity",v:0.61,d:"If ORACLE wrong, 'calibrated ceiling' collapses"}]}},
+      {id:"CT-04",field:"Counter-Terror Threat",type:"WMD Acquisition Indicators",bm:["BM-F","BM-S"],diff:"Standard",mission:"FBI WMD Directorate and Interpol CBRN flagged procurement cluster across 3 countries — possible non-state RDD ('dirty bomb') acquisition. Assessment informs FLASH escalation and NEST activation decision.",question:"Assess whether procurement pattern represents coherent RDD program, unrelated criminal activity, or coincidental legitimate purchases.",facts:[{t:"Country A: Customs seized 12 cesium-137 sources (~3.7 TBq) exported without IAEA docs by shell company 'Industrial Instruments Ltd.'",s:"Country A Customs; IAEA ITDB Notification"},{t:"Country B: Agent attempted purchase of 50kg explosives via mining supply company; buyer credentials listed non-mining company. Purchase not completed.",s:"Country B Police; Interpol I-24/7 Alert"},{t:"Country C: Online listing for cobalt-60 sources traced to IP that also accessed extremist radiological dispersal documents.",s:"FBI Cyber Division; Interpol CBRN Assessment"},{t:"No individual or entity linked across all three activities. Only connection: temporal (45-day window) and thematic.",s:"FBI WMD Cross-Reference Analysis"},{t:"Cs-137 gauging sources are commercially widespread — ~15,000 in circulation across the 3 countries.",s:"IAEA Safety Report"}],assumptions:[{t:"Three procurement activities are part of a single acquisition program.",c:"HIGH",b:"Temporal + thematic overlap suggestive but FBI found NO entity/financial/comm links."},{t:"IP linking cobalt listing to extremist docs represents same individual.",c:"HIGH",b:"Single IP is weak attribution — may be shared VPN or compromised device."},{t:"Explosives purchase was for RDD dispersal rather than unrelated criminal use.",c:"MEDIUM",b:"Non-mining buyer suspicious, but explosives sought for many purposes."}],assessment:"INCONCLUSIVE for coherent RDD program. Cesium-137 seizure independently warrants investigation. Cobalt-60 listing has weak attribution (single IP). CRITICAL GAP: no confirmed link between the three activities. In a 45-day window across 3 countries, 2-3 unrelated CBRN flags is within normal statistical expectations.",rec:"Do NOT escalate to FLASH priority or NEST activation. Initiate 72-hour focused collection surge to determine entity/individual links. Pursue Cs-137 seizure independently as priority radiological security case. Monitor IP from Country C for additional activity. Reassess after collection surge.",brain:{level:"LOW-MODERATE",pct:"25-35%",why:"No confirmed cross-activity links, each has plausible alternatives, base rate of coincidental flags is non-trivial."},ai:{score:0.39,m:[{n:"Source Corroboration",v:0.32,d:"Only 32% supports 'coherent program' hypothesis"},{n:"Evidence Density",v:0.58,d:"Good per-activity but weak for overarching thesis"},{n:"Hypothesis Discrimination",v:0.34,d:"Cannot separate RDD program from coincidence"},{n:"Assumption Sensitivity",v:0.88,d:"If activities unconnected, entire RDD assessment collapses"}]}},
+      {id:"CT-05",field:"Counter-Terror Threat",type:"Multi-City Coordinated Threat",bm:["BM-F","BM-R","BM-S"],diff:"Hard Case",mission:"NCTC activated threat-warning after convergent indicators across 3 cities. Homeland security secretary needs assessment for national threat level decision. False alarm costs ~$200M/day.",question:"Assess credibility, specificity, and imminence of threat indicators. Recommend whether evidence supports threat level elevation.",facts:[{t:"City A: Two SCORPION operatives went dark 72hrs ago after 6+ months of daily patterns. One vehicle detected 45km from major transit hub.",s:"FBI Field Office A; DHS ALPR; NSA SIGINT"},{t:"City B: 3-ton rental truck obtained with fraudulent ID linked to burned SCORPION alias. Truck not located.",s:"FBI JTTF City B; National Vehicle Alert"},{t:"City C: 300% surge in SCORPION-associated coded language. Linguistic analysis matches pre-attack patterns from 2 prior disrupted plots.",s:"DHS I&A; FBI Linguistic Analysis"},{t:"Cross-city: No physical surveillance, weapons, or explosives detected in any city.",s:"FBI Field Offices A/B/C; ATF"},{t:"All indicators within 72-hour window. Last SCORPION attack used 41-day operational cycle. Major holiday 11 days out (2M+ expected attendance).",s:"NCTC Timeline DB; Municipal Event Permits"}],assumptions:[{t:"Three city-level indicators are connected as single SCORPION operation.",c:"HIGH",b:"SCORPION link confirmed for Cities A & B. City C based on linguistic pattern only."},{t:"Operatives going dark = deliberate OPSEC, not arrest/travel/equipment failure.",c:"HIGH",b:"Simultaneous cessation of 2 operatives unusual, but no positive OPSEC indicators."},{t:"41-day historical cycle applies to current situation.",c:"MEDIUM",b:"One data point from one allied country. Domestic timelines may differ."}],assessment:"CREDIBLE (Moderate-High) but PARTIALLY SPECIFIC threat picture. SCORPION links confirmed in 2/3 cities. Rental truck is the most actionable indicator. SPECIFICITY: Moderate — no confirmed targets, methodology, or late-stage indicators. IMMINENCE: Moderate — 72hr window + holiday, but absence of weapons/explosives suggests early preparation.",rec:"Do NOT elevate national threat level. Deploy targeted covert security surge at holiday events in all 3 cities. Priority collection on missing rental truck (ALPR + BOLO). 24-hour SIGINT surge on SCORPION network. Mandatory reassessment in 48 hours. Prepare pre-positioned national elevation order for immediate execution if truck located near high-value target.",brain:{level:"MODERATE",pct:"50-60%",why:"Threat credibility is 65-75%. 'Do not elevate' recommendation carries risk but is defensible given absence of late-stage attack indicators vs $200M/day cost."},ai:{score:0.58,m:[{n:"Source Corroboration",v:0.63,d:"Strong for Cities A/B, weaker for C"},{n:"Evidence Density",v:0.72,d:"Specific operational detail but insufficient for target/method"},{n:"Hypothesis Discrimination",v:0.51,d:"Missing truck is key discriminator"},{n:"Assumption Sensitivity",v:0.68,d:"If indicators unconnected, threat degrades from coordinated to isolated"}]}},
+      {id:"SR-01",field:"Strategic Research",type:"Geopolitical Hedging Assessment",bm:["BM-R","BM-S"],diff:"Hard Case",mission:"NSA requests PDB assessment. Country X controls strategic strait (15% global trade), took 3 contradictory diplomatic actions in 90 days. Assessment informs alliance management and diplomatic intervention.",question:"Assess Country X's strategic calculus: deliberate hedging, pivot toward one bloc, or incoherent policy from domestic factions? Evaluate 12-month stability.",facts:[{t:"Country X signed 10-year defense cooperation with Allied Bloc Y (Nov 2025): joint exercises, intel sharing, $3.2B procurement.",s:"Bloc Y Treaty Registry; Country X Parliament"},{t:"Country X entered trade negotiations with Rival Bloc Z (Dec 2025): $8B infrastructure investment, 30-year concession framework.",s:"Country X Trade Ministry; Bloc Z State Media"},{t:"Country X abstained on UNSC Resolution 2891 (sanctions, sponsored by Y, opposed by Z) — first abstention in 4 years after voting with Y on 7/10 resolutions.",s:"UN Security Council Voting Record"},{t:"GDP contracted 2.1% Q3 2025; unemployment 11.4% (7-year high). IMF downgrades 2026 to -0.8%.",s:"IMF WEO Jan 2026; Central Bank Statistical Bulletin"},{t:"Election required within 14 months. Opposition platform includes 'strategic rebalancing' toward Bloc Z.",s:"Electoral Commission; Opposition Manifesto (leaked draft)"}],assumptions:[{t:"Leadership pursuing unified posture, not competing factional agendas.",c:"HIGH",b:"UNSC abstention is presidential-level, but defense/trade ministries may conflict."},{t:"Both Blocs will tolerate dual engagement during assessment period.",c:"HIGH",b:"Strait control incentivizes both. May change if Y-Z rivalry escalates."},{t:"Election won't produce fundamentally different foreign policy.",c:"MEDIUM",b:"Incumbents lead polls despite downturn. Opposition's 'rebalancing' could shift alignment."}],assessment:"DELIBERATE HEDGING STRATEGY leveraging geographic control of the strait. The 3 actions form a coherent pattern: defense agreement secures Y's security guarantee, trade negotiations secure Z's investment, UNSC abstention signals loyalty cannot be assumed. Economic crisis is the primary driver. STABILITY: Sustainable but FRAGILE — holds as long as Y-Z rivalry stays below exclusive-alignment threshold.",rec:"Maintain engagement on both defense and economic tracks. Prepare contingency for hedging collapse during election cycle. Offer economic stabilization package to reduce Country X's vulnerability to Bloc Z's investment leverage. Monitor opposition campaign positioning on 'strategic rebalancing.'",brain:{level:"MODERATE-HIGH",pct:"60-70%",why:"Internal consistency across all 3 actions + strong structural incentives. Constrained by limited visibility into internal decision-making."},ai:{score:0.68,m:[{n:"Source Corroboration",v:0.81,d:"81% confirmed via open-source records"},{n:"Evidence Density",v:0.73,d:"Adequate for strategic-level assessment"},{n:"Hypothesis Discrimination",v:0.62,d:"UNSC abstention discriminates against 'incoherent factions'"},{n:"Assumption Sensitivity",v:0.59,d:"If Y-Z rivalry escalates, hedging collapses regardless"}]}},
+      {id:"SR-02",field:"Strategic Research",type:"WMD Proliferation Assessment",bm:["BM-F","BM-R"],diff:"Standard",mission:"DNI tasked NIE on Country W's ballistic missile program. Assessment informs arms control policy and sanctions designations. Multiple INT disciplines contributed.",question:"Assess Country W's progress toward advanced ballistic missile capability, separating confirmed facts from inferences. Estimate timeline to initial test.",facts:[{t:"Satellite confirms construction at 3 sites: Site A (underground excavation 120x80m), Site B (propulsion test stand), Site C (warehouses near military complex).",s:"NGA Commercial Imagery; DigitalGlobe 2025-2026"},{t:"Export interdictions: carbon-carbon composites (2), inertial guidance (1 interdicted, 1 suspected delivery), high-temp nickel alloys (3).",s:"BIS Export Enforcement; Five Eyes Liaison"},{t:"HUMINT (B3): Recruitment campaign targeting diaspora aerospace engineers at 3-5x salary — focused on solid-fuel propulsion and guidance.",s:"CIA Asset PRISM, Report #W-2026-041"},{t:"Current capability: liquid-fuel short-range (<300km), 1960s technology, ~40 launchers.",s:"DIA Missile & Space Intel Center"},{t:"2 space launch vehicle tests (2024-2025), both partially successful. SLV tech overlaps with ballistic missile propulsion/guidance.",s:"NORAD; Open-source aerospace tracking"}],assumptions:[{t:"Three construction sites are coordinated missile program, not separate projects.",c:"HIGH",b:"Geographic clustering and temporal sync suggest coordination but no single-program authority confirmed."},{t:"Procurement pattern represents actual requirements, not deception.",c:"MEDIUM",b:"Country W has used procurement deception before in its nuclear program."},{t:"HUMINT on diaspora recruitment (B3) is accurate.",c:"MEDIUM",b:"Specificity of recruitment aligns with procurement pattern — indirect corroboration."}],assessment:"Country W assessed with MODERATE confidence to be pursuing advanced SOLID-FUEL ballistic missile development — generational leap from current liquid-fuel systems. Procurement package (carbon composites + inertial guidance) has limited alternative applications. Estimated range if completed: 1,500-2,500km. TIMELINE: 3-5 years to initial flight test, with significant uncertainty.",rec:"Intensify export control enforcement on identified procurement channels. Task persistent SIGINT/GEOINT on Site B for propulsion test activity. Coordinate Five Eyes interdiction protocols. Prepare sanctions designations for Country W procurement entities. Update NIE in 6 months or upon detection of propulsion testing.",brain:{level:"MODERATE",pct:"50-65%",why:"Program-existence confidence supported by procurement specificity. Timeline confidence lower (35-50%) due to limited technical-progress visibility."},ai:{score:0.59,m:[{n:"Source Corroboration",v:0.64,d:"GEOINT + procurement align; HUMINT is single-source"},{n:"Evidence Density",v:0.71,d:"Adequate for program-existence, thin for timeline"},{n:"Hypothesis Discrimination",v:0.58,d:"Guidance procurement discriminates against SLV-only"},{n:"Assumption Sensitivity",v:0.65,d:"If sites unrelated, scope narrows but individual assessments hold"}]}},
+      {id:"SR-03",field:"Strategic Research",type:"Critical Minerals Supply Chain",bm:["BM-F","BM-R"],diff:"Standard",mission:"NEC and IC Economic Security Division assess Adversary State M's systematic acquisition of critical mineral supply chains. Informs executive order on supply chain resilience.",question:"Assess whether State M's mineral acquisitions represent coordinated state strategy for supply chain control and evaluate strategic implications.",facts:[{t:"State M SOEs acquired majority stakes in 4 cobalt mines (DRC/Zambia) representing ~18% of global production.",s:"SEC/FCA Filings; DRC/Zambia Mining Registry"},{t:"SWF subsidiaries established JVs in 3 rare earth processing facilities (Chile/Argentina). Total: $4.7B over 3 years.",s:"Chilean FIC; Argentine Mining Secretary; SWF Reports"},{t:"State M-linked private companies hold blocking stakes (15-25%) in 2 nickel smelters (Indonesia/Philippines). Board members hold government positions.",s:"Indonesian Investment Board; Philippine SEC"},{t:"Pattern spans 5 years, 12 entities traceable to State M. Minerals (cobalt, lithium, rare earths, nickel) are battery/defense/energy-transition inputs.",s:"IC Economic Security Division, Jan 2026"},{t:"State M already controls ~65% global rare earth processing and 78% cobalt refining capacity.",s:"USGS Mineral Commodity Summaries 2026; IEA"}],assumptions:[{t:"12 entities are centrally coordinated, not competing SOEs.",c:"HIGH",b:"Portfolio coherence + varied vehicles (SOE/SWF/private proxy) suggest central direction."},{t:"Acquisitions aim for geopolitical leverage, not just domestic supply security.",c:"MEDIUM",b:"Securing supply inherently creates leverage — distinction may be immaterial."},{t:"Minority blocking stakes serve strategic control, not passive returns.",c:"MEDIUM",b:"Blocking stakes with board seats are known influence mechanisms."}],assessment:"STRONGLY INDICATES coordinated state strategy. Portfolio precisely targets battery/energy-transition inputs. Multiple vehicles across 3 continents indicate structural obfuscation. Combined with 65% rare earth + 78% cobalt processing dominance, acquisitions create vertically integrated supply chain chokepoint. Defense industrial base faces critical dependency.",rec:"Issue executive order on critical mineral supply chain resilience. Coordinate allied investment screening for State M acquisitions. Accelerate domestic/allied rare earth processing capacity. Establish strategic mineral reserves. Engage DRC/Zambia/Chile/Argentina on diversification partnerships.",brain:{level:"HIGH",pct:"70-80%",why:"Primarily documentary evidence (filings, registries). Portfolio coherence statistically improbable as coincidence."},ai:{score:0.77,m:[{n:"Source Corroboration",v:0.89,d:"89% from public documentary sources"},{n:"Evidence Density",v:0.84,d:"Precise quantitative data ($4.7B, 18%, 65%, 78%)"},{n:"Hypothesis Discrimination",v:0.72,d:"Portfolio precision decisively discriminates"},{n:"Assumption Sensitivity",v:0.48,d:"Supply chain position exists regardless of coordination"}]}},
+      {id:"SR-04",field:"Strategic Research",type:"Military Intentions Assessment",bm:["BM-R","BM-S"],diff:"Hard Case",mission:"JCS J2 assessment for Chairman's brief. Adversary State V conducted 3 increasingly large exercises near disputed border. Informs force posture and diplomatic strategy.",question:"Assess whether exercises represent coercive diplomacy, genuine war preparation, or domestic signaling. Evaluate decision timeline.",facts:[{t:"Exercise 1 (6mo ago): 15K troops, 2wk, announced 30d advance to OSCE. Standard combined-arms.",s:"OSCE Registry; DIA OB Assessment"},{t:"Exercise 2 (3mo ago): 25K troops, 3wk, 48hr notice. Live-fire + first EW unit deployment to border.",s:"DIA SITREP; NATO SHAPE Intel"},{t:"Exercise 3 (ongoing): 40K troops, open-ended, no notice. Includes field hospitals (500-bed), fuel depots, ammo pre-positioning, bridging units.",s:"DIA/NGA Combined Assessment"},{t:"HUMINT (A1): Operations 'authorized at highest level' with directive to 'avoid provoking full military response.'",s:"CIA/SIS Source MERCURY, Debriefing #203"},{t:"Foreign minister called border 'untenable.' Back-channel (A2 HUMINT) indicates willingness to negotiate on water-rights concessions.",s:"Parliamentary Record; CIA Asset RIVER #V-2026-018"},{t:"Exercise 3 costs ~$340M/month. Reserves sustain 8-10 months before political impact.",s:"IC Economic Intel; IMF; Central Bank"}],assumptions:[{t:"MERCURY's A1 reporting on authorization and ceiling is accurate/current.",c:"HIGH",b:"Proven record, but even A1 can be fed calibrated information."},{t:"8-10 month economic estimate is a hard constraint.",c:"HIGH",b:"Based on public data. State V may have undisclosed reserves."},{t:"Military and political leadership are aligned on exercise purpose/limits.",c:"MEDIUM",b:"If military is autonomously escalating, situation is more dangerous than signals suggest."}],assessment:"DELIBERATE COERCIVE DIPLOMACY WITH GENUINE MILITARY CAPABILITY AS CREDIBLE FALLBACK. Not a bluff, not domestic signaling, not (yet) committed war preparation. MERCURY confirms state direction + political ceiling. Back-channel confirms concrete diplomatic objective (water rights). 8-10 month economic constraint creates forced decision window — posture is INHERENTLY UNSTABLE.",rec:"Open diplomatic back-channel on water-rights concessions to test State V's negotiation sincerity. Maintain defensive force posture without escalatory signals. Monitor for changes in MERCURY's reported ceiling directive. Prepare allied contingency for 8-month decision window. Brief allies on economic constraint timeline.",brain:{level:"MODERATE-HIGH",pct:"65-75%",why:"A1 HUMINT + exercise pattern + active back-channel. 30-day prediction lower (50-60%) due to adversary unpredictability."},ai:{score:0.73,m:[{n:"Source Corroboration",v:0.83,d:"83% from HUMINT + GEOINT + SIGINT + ECONINT"},{n:"Evidence Density",v:0.78,d:"Specific troop numbers, costs, logistics detail"},{n:"Hypothesis Discrimination",v:0.71,d:"Cost/scale rules out domestic signaling; back-channel rules out committed war"},{n:"Assumption Sensitivity",v:0.56,d:"If MERCURY's ceiling is wrong, shifts to genuine war preparation"}]}},
+      {id:"SR-05",field:"Strategic Research",type:"Alliance Cohesion Assessment",bm:["BM-F","BM-S"],diff:"Standard",mission:"INR assessment for Secretary of State ahead of alliance summit. 8-member defense alliance showing internal stress. Informs engagement strategy.",question:"Assess health and cohesion of Alliance Z, distinguishing structural fracturing from normal friction. Identify most destabilizing factor.",facts:[{t:"Member A voted against consensus on sanctions for first time in 4 years, citing 'disproportionate economic impact.'",s:"Alliance Z Ministerial Minutes, Oct 2025"},{t:"Member C at 1.2% GDP defense spending for 3 years vs 2% target. Cumulative shortfall: ~$18B.",s:"Alliance Z Defense Expenditure Report 2025"},{t:"Member D signed 25-year bilateral energy deal with Strategic Competitor S including pipeline, without consulting allies.",s:"Member D Energy Ministry; Pipeline Permits Dec 2025"},{t:"Members E, F, G issued joint statement reaffirming commitments, calling for 'renewed solidarity' without naming specific members.",s:"Joint FM Statement, Jan 2026"},{t:"Leaked strategic review: 'significant divergence on threat prioritization.' Recommends special summit. Secretariat confirmed authenticity.",s:"Published Feb 2026; Alliance Z Secretariat"}],assumptions:[{t:"Member D's energy deal driven by energy security, not strategic realignment.",c:"HIGH",b:"D cites energy security, but 25-year term + no consultation could signal deeper shift."},{t:"Leaked review reflects genuine assessment, not pressure tactic by reformist members.",c:"MEDIUM",b:"Secretariat confirmed. Leak may be orchestrated by E/F/G to force summit."},{t:"No external shock will override internal disagreements during assessment period.",c:"HIGH",b:"External threats historically galvanize cohesion."}],assessment:"GENUINE STRUCTURAL STRESS exceeding normal friction, but NOT fracturing. MOST DESTABILIZING: Member D's 25-year energy deal with Competitor S — creates STRUCTURAL DEPENDENCY constraining alliance behavior for a generation. COUNTER-INDICATORS: 5/8 members engaged, EFG coalition reinforcing unity. OUTLOOK: 'Managed divergence' stable for 12-18 months.",rec:"Propose concrete re-commitment mechanisms at special summit (spending escalation timelines, consultation protocols for bilateral competitor agreements). Address Member D bilaterally — offer alternative energy security framework within alliance. Leverage EFG coalition as reform nucleus.",brain:{level:"MODERATE",pct:"55-65%",why:"All indicators documented in official records. Counter-indicators of engagement remain strong. Alliance dissolution historically rare."},ai:{score:0.65,m:[{n:"Source Corroboration",v:0.92,d:"92% from official documentary sources"},{n:"Evidence Density",v:0.69,d:"Multi-dimensional but limited internal granularity"},{n:"Hypothesis Discrimination",v:0.57,d:"Energy deal + spending gap discriminate against 'normal friction'"},{n:"Assumption Sensitivity",v:0.63,d:"If D's deal = realignment, shifts toward 'structural fracturing'"}]}},
+      {id:"FC-01",field:"Financial Crime",type:"Layered Transaction Network (AML)",bm:["BM-F","BM-R"],diff:"Standard",mission:"G7 FIU identified suspicious pattern spanning 6 jurisdictions: shell companies, correspondent banking, crypto off-ramps. $47M over 18 months. Assessment informs coordinated asset-freezing under FATF protocols.",question:"Map transaction flow, identify layering methodology, assess predicate offense, and determine optimal intervention points.",facts:[{t:"$47M deposited into Delaware shell 'Meridian Holdings' via 142 transactions averaging $330K — just below $350K EDD trigger.",s:"FinCEN SAR; Bank of America Monitoring"},{t:"Meridian transferred $44.2M to 3 UAE free-zone companies incorporated within 60 days sharing a registered agent.",s:"UAE FIU; DIFC Registry"},{t:"UAE entities executed 87 'IT consulting' invoices with Singapore/HK companies. NO actual service delivery confirmed.",s:"Singapore CAD; HK JFIU; Customs Data"},{t:"$38.1M converted to crypto (USDT) via 5 weak-KYC exchanges, then 340+ wallet hops, off-ramped in Switzerland/Liechtenstein.",s:"FBI Blockchain; Chainalysis #FC-2026-112; Swiss MROS"},{t:"All shells trace to 3 individuals linked to sanctioned Country K oligarch (nephew + 2 professional nominees).",s:"ICIJ; FinCEN NSL Returns; Sanctions Cross-Ref"}],assumptions:[{t:"Deposit structuring below $350K EDD threshold is deliberate.",c:"HIGH",b:"142 transactions, $330K avg, <$20K variance — statistically improbable as coincidence."},{t:"Beneficial ownership traces to sanctioned oligarch are accurate.",c:"HIGH",b:"Multi-source (ICIJ + FinCEN + sanctions). Nominees may serve multiple clients."},{t:"Absence of service delivery confirms fictitious invoicing.",c:"MEDIUM",b:"Customs shows no delivery, but digital consulting may lack customs footprint."}],assessment:"SOPHISTICATED MULTI-JURISDICTIONAL LAUNDERING: (1) structured placement via US shell, (2) trade-based layering via UAE-Singapore/HK fictitious invoicing, (3) crypto integration via USDT + 340+ wallet hops. PREDICATE: Sanctions evasion (Country K oligarch). CRITICAL: simultaneous action required — sequential triggers capital flight.",rec:"Execute simultaneous asset freeze across all 6 jurisdictions (Priority 1: UAE entities as financial chokepoint). Seize identified USDT via exchange cooperation. Freeze Swiss/Liechtenstein endpoints. Issue arrest warrants for oligarch's nephew + 2 nominees. Prepare for network reconstitution monitoring post-disruption.",brain:{level:"HIGH",pct:"75-85%",why:"Pattern matches FATF typologies precisely. Structuring is quantitatively strong. Multi-source beneficial ownership chain."},ai:{score:0.81,m:[{n:"Source Corroboration",v:0.91,d:"91% confirmed by 2+ sources across 6 jurisdictions"},{n:"Evidence Density",v:0.88,d:"Precise data ($47M, 142 txns, 340+ wallets)"},{n:"Hypothesis Discrimination",v:0.82,d:"Structuring + fictitious invoicing decisive"},{n:"Assumption Sensitivity",v:0.42,d:"Laundering assessment stands even if oligarch link weaker"}]}},
+      {id:"FC-02",field:"Financial Crime",type:"Sanctions Evasion via Front Companies",bm:["BM-F","BM-R"],diff:"Hard Case",mission:"OFAC and EU DG Financial Stability assess suspected sanctions-evasion network supplying dual-use tech to sanctioned state. Informs SDN designations and enforcement coordination.",question:"Assess whether procurement network is coordinated sanctions evasion, evaluate end-user, and determine scope of technology delivered.",facts:[{t:"5 companies (Turkey/UAE/Malaysia) purchased $23M in dual-use components (FPGAs, oscilloscopes, signal generators) from US/EU manufacturers over 24 months.",s:"BIS Export Licensing; EU Dual-Use Group"},{t:"All 5 incorporated within 90-day window. 4/5 share common formation agent. None had verifiable operations at incorporation.",s:"Turkish/UAE/Malaysian Registries; Due Diligence"},{t:"67% of components transshipped to Sanctioned State S within 30-60 days via third-country logistics.",s:"IMB; Bill of Lading Analysis; Allied Customs Intel"},{t:"FPGA models purchased have military applications (radar, missile guidance, EW). On all allied controlled-items lists.",s:"BIS CCL; Wassenaar Arrangement"},{t:"Payment traces to State S's state-owned defense procurement agency via 4 intermediary banks (2 previously sanctioned).",s:"FinCEN; SWIFT Analysis; EU FISM"}],assumptions:[{t:"67% transshipment to State S represents actual delivery rate.",c:"HIGH",b:"Bill of lading tracks TO State S. Some may have transshipped onward."},{t:"Remaining 33% stockpiled for future delivery, not diverted to legitimate use.",c:"MEDIUM",b:"Shell company purchasers make legitimate use unlikely."},{t:"Defense procurement agency is ultimate end-user.",c:"MEDIUM",b:"Payment trace confirms. State S sometimes uses defense channels for civilian items."}],assessment:"HIGH CONFIDENCE: coordinated sanctions-evasion serving State S's defense sector. All 5 entities are synchronized shells, 67% confirmed transshipped, payment traces to defense procurement. ~$15.4M in controlled dual-use tech delivered. Network is MODERATELY SOPHISTICATED — effective for 24 months but vulnerable to pattern analysis.",rec:"SDN-designate all 5 entities plus corporate formation agent. Coordinate simultaneous enforcement across Turkey/UAE/Malaysia. Issue manufacturer advisory on specific component models. Sanction the 2 intermediary banks not yet designated. Locate and seize remaining 33% of undelivered components.",brain:{level:"HIGH",pct:"80-90%",why:"Extensive multi-jurisdictional documentary evidence + financial chain directly to State S defense procurement."},ai:{score:0.86,m:[{n:"Source Corroboration",v:0.93,d:"93% across regulatory, customs, financial, maritime"},{n:"Evidence Density",v:0.91,d:"Precise quantitative ($23M, 67%, 90-day window)"},{n:"Hypothesis Discrimination",v:0.89,d:"Payment to defense procurement is decisive"},{n:"Assumption Sensitivity",v:0.35,d:"Core assessment robust even if assumptions wrong"}]}},
+      {id:"FC-03",field:"Financial Crime",type:"Trade-Based Money Laundering",bm:["BM-F","BM-R","BM-S"],diff:"Standard",mission:"Joint customs task force (4 countries) identified suspected TBML network exploiting invoice discrepancies. Appears to service multiple criminal organizations. Informs enforcement operation.",question:"Assess scale, methodology, and client base. Determine whether network services single org or operates as laundering-as-a-service.",facts:[{t:"342 transactions over 30 months via 8 exporter-importer pairs. Invoice values exceed goods by 215% average. Total discrepancy: $127M.",s:"Joint Customs Trade Gap Analysis; WCO Intel"},{t:"16 companies involved. 12/16 incorporated by same 2 legal firms (Hong Kong + Dubai).",s:"Corporate Registry Cross-Reference; Subpoena Returns"},{t:"Goods: electronics, textiles, agricultural — high-variance commodities difficult for customs to verify.",s:"HS Code Analysis; WCO Risk Assessment"},{t:"3 distinct source-fund clusters: Cluster A (Central American DTO), Cluster B (SE Asian gambling syndicate), Cluster C (unknown, patterns match corruption).",s:"FinCEN; DEA Financial Intel; AUSTRAC"},{t:"Operational 30+ months with no prior enforcement. Transaction volumes increased 40% YoY.",s:"Joint Task Force Timeline Analysis"}],assumptions:[{t:"215% over-invoicing is intentional TBML, not legitimate price variation.",c:"HIGH",b:"Far exceeds normal <30% variance for these commodities."},{t:"3 clusters represent distinct criminal clients, not compartmentalized single-org funds.",c:"HIGH",b:"Different geographies, predicate offenses, timing. Sophisticated orgs do compartmentalize."},{t:"2 legal firms knowingly facilitated rather than being unwitting providers.",c:"MEDIUM",b:"12/16 companies is circumstantial. Firms routinely incorporate many entities."}],assessment:"PROFESSIONAL LAUNDERING-AS-A-SERVICE (LaaS) PLATFORM. 3 distinct client clusters with different predicates, purpose-built infrastructure, 30-month stability + 40% growth. SCALE: $127M laundered (~$50M/yr throughput, $4-6M/yr fees at 8-12% commission). Disruption impacts MULTIPLE criminal organizations simultaneously.",rec:"Coordinate simultaneous 4-country enforcement operation targeting all 8 trading pairs. Investigate both legal firms for complicity. Pursue all 3 client clusters through respective law enforcement channels (DEA for Cluster A, AUSTRAC for B). Freeze accounts at all 16 companies. Prepare FATF Mutual Evaluation implications brief.",brain:{level:"MODERATE-HIGH",pct:"65-75%",why:"TBML evidence is quantitatively strong. LaaS model supported by 3 distinct clusters."},ai:{score:0.74,m:[{n:"Source Corroboration",v:0.85,d:"85% confirmed across 4 jurisdictions"},{n:"Evidence Density",v:0.80,d:"342 txns, 215% discrepancy, $127M — strong quant"},{n:"Hypothesis Discrimination",v:0.68,d:"3 clusters key to LaaS vs single-client"},{n:"Assumption Sensitivity",v:0.52,d:"If clusters = one org, LaaS collapses but TBML holds"}]}},
+      {id:"FC-04",field:"Financial Crime",type:"Cryptocurrency Laundering Typology",bm:["BM-F","BM-S"],diff:"Hard Case",mission:"FATF Virtual Assets Contact Group and Europol EFECC assess emerging crypto laundering methodology exploiting cross-chain bridges and DEXs. Informs updated VASP regulation guidance.",question:"Assess scale and sophistication of cross-chain methodology, detection challenges, and recommend countermeasures.",facts:[{t:"47 wallets processed $312M/12 months. Pattern: ETH→Polygon Bridge→USDC swap→Avalanche→AVAX→THORChain→BTC→fiat off-ramp via P2P + exchanges.",s:"Chainalysis; Elliptic; TRM Labs"},{t:"Wallets share behavioral signatures: identical gas optimization, 7-12min hop intervals, same 3 bridges. Indicates automated tooling.",s:"Chainalysis Behavioral Clustering"},{t:"62% of incoming ETH from known ransomware wallets (3 groups). 38% unattributed.",s:"Chainalysis Ransomware Tracking; FBI IC3"},{t:"Bridge protocols (Polygon/Avalanche/THORChain) are decentralized with no KYC. FATF guidance doesn't clearly classify bridges as VASPs.",s:"FATF Updated Guidance 2023; VASP Working Paper 2025"},{t:"$198M successfully off-ramped to fiat through 12 P2P platforms and 4 exchanges. 5+ chain hops exceeded exchange analytics tracing.",s:"Europol EFECC; Exchange Compliance Reports"}],assumptions:[{t:"47 wallets are single operation, not multiple actors with similar techniques.",c:"HIGH",b:"Behavioral clustering strong, but commercially available tooling could produce similar patterns."},{t:"5+ chain hops are deliberate counter-forensic strategy.",c:"MEDIUM",b:"Consistency across all 47 wallets suggests calibration to exceed known analytics thresholds."},{t:"$312M represents complete throughput (not partial view).",c:"MEDIUM",b:"Cross-chain analysis has coverage gaps. True volume may be higher."}],assessment:"ADVANCED, OPERATIONALLY MATURE laundering exploiting regulatory gap in cross-chain bridge oversight. Scale ($312M/yr), automation (behavioral clustering), 63% success rate ($198M off-ramped). Key innovation: exploiting ANALYTICAL SEAM between blockchains — current tools lose tracking at each bridge crossing.",rec:"Propose FATF guidance update: extend VASP classification to cross-chain bridge operators. Fund development of cross-chain forensic tools maintaining analytical continuity. Issue exchange advisory: flag incoming funds with 5+ bridge transitions as high-risk. Establish Egmont Group cross-chain intelligence sharing protocol. Target the 3 identified ransomware groups as source-of-funds enforcement priority.",brain:{level:"MODERATE-HIGH",pct:"65-75%",why:"Methodology well-documented by 3 analytics firms. Scale ($312M) is moderate confidence (55-65%) due to coverage gaps."},ai:{score:0.72,m:[{n:"Source Corroboration",v:0.79,d:"79% confirmed by 2+ blockchain analytics firms"},{n:"Evidence Density",v:0.83,d:"Precise on-chain data (47 wallets, $312M, 7-12min)"},{n:"Hypothesis Discrimination",v:0.71,d:"Behavioral clustering rules out coincidence"},{n:"Assumption Sensitivity",v:0.58,d:"If shared tooling, per-operator scale decreases but methodology holds"}]}},
+      {id:"FC-05",field:"Financial Crime",type:"PEP Investigation",bm:["BM-F","BM-R","BM-S"],diff:"Standard",mission:"Major bank escalated SAR on Country K cabinet minister (PEP). Unexplained wealth patterns found. Minister has diplomatic immunity. FIU assessment determines MLA request and diplomatic briefing.",question:"Assess whether patterns represent corruption proceeds, legitimate wealth, or identity exploitation. Evaluate evidence strength for MLA request.",facts:[{t:"Minister J (Natural Resources): accounts grew $180K→$4.7M in 36 months (2,511% increase). Declared salary: $62K/yr.",s:"Bank SAR #2026-00847; Country K Asset Declaration"},{t:"$4.5M growth from 23 wire transfers from 4 Country L (secrecy jurisdiction) 'consulting' companies — no employees, websites, or clients.",s:"Bank Records; Country L Registry; SWIFT Analysis"},{t:"Minister J's ministry awarded $890M in concessions. 2/3 winning companies share beneficial owners with 2/4 paying consulting companies.",s:"Country K Concessions Registry; ICIJ Offshore Leaks"},{t:"Minister J claims 'family investments' but provided no documentation despite 2 formal bank requests.",s:"Bank DD Correspondence, Nov 2025 & Jan 2026"},{t:"Country K anti-corruption investigation suspended by presidential order citing 'national interest.' CPI score: 28/100.",s:"Anti-Corruption Agency; Presidential Decree #2025-412; TI CPI 2025"}],assumptions:[{t:"Beneficial ownership overlap between concession winners and consulting payers is accurate.",c:"HIGH",b:"ICIJ + registry analysis. Country L opacity may introduce errors."},{t:"Minister J personally directs concession awards, not a figurehead.",c:"HIGH",b:"Statutory authority. In some systems, technical committees decide with ministerial rubber-stamp."},{t:"Suspended investigation reflects political protection, not legitimate national interest.",c:"MEDIUM",b:"Known pattern in CPI-28 environments, but legitimate rationales can exist."}],assessment:"MODERATE-HIGH confidence: CORRUPTION PROCEEDS from bribery/kickback scheme. Chain: Minister awards concessions ($890M) → winners share owners with Country L shells → shells pay $4.5M to Minister → Minister cannot document origin. Identity exploitation UNLIKELY. MLA EVIDENCE: SUFFICIENT — beneficial ownership corroborated, temporal correlation documented, unexplained wealth extreme (2,511%).",rec:"File mutual legal assistance request targeting Country L beneficial ownership records. Pursue civil asset-freezing in bank's jurisdiction as parallel track (bypasses diplomatic immunity for criminal prosecution). Brief foreign affairs ministry on diplomatic implications. Monitor for additional concession awards during MLA processing period.",brain:{level:"MODERATE-HIGH",pct:"65-75%",why:"Direct beneficial ownership link + extreme unexplained wealth. Would increase with Country L ownership confirmation via formal MLA."},ai:{score:0.75,m:[{n:"Source Corroboration",v:0.82,d:"82% from bank records, registries, ICIJ"},{n:"Evidence Density",v:0.85,d:"Precise financial data ($4.7M, $890M, 2,511%)"},{n:"Hypothesis Discrimination",v:0.74,d:"Ownership overlap + cover story rule out alternatives"},{n:"Assumption Sensitivity",v:0.51,d:"If ownership inaccurate, direct link weakens but unexplained wealth stands"}]}}
+    ];
+
+    const MODELS = [
+      {id:"glm46",name:"GLM v4.6",color:"#6366f1",scores:{f:84.6,r:82.9,s:84.2},notes:"Zhipu AI, Sep 2025. Strong math reasoning with tools."},
+      {id:"glm47",name:"GLM v4.7",color:"#8b5cf6",scores:{f:90.1,r:85.7,s:94.2},notes:"Zhipu AI, Dec 2025. 358B params, 200K context. 46% SimpleQA."},
+      {id:"glm47a",name:"GLM v4.7 Air",color:"#a78bfa",scores:{f:59.8,r:55.0,s:60.0},notes:"Lightweight variant (GLM-4.5-Air). 12B active params. Speed-optimized."},
+      {id:"kimi",name:"Kimi K2.5",color:"#06b6d4",scores:{f:87.1,r:87.6,s:70.0},notes:"Moonshot AI, Jan 2026. 1T/32B MoE, 256K context. 54% SimpleQA."},
+      {id:"gpt52",name:"GPT 5.2",color:"#10b981",scores:{f:90.1,r:93.2,s:92.0},notes:"OpenAI, Dec 2025. 100% AIME 2025. 93.2% GPQA-Diamond."}
+    ];
+
+    const FC = {
+      "Counter-Terror Threat":{bg:"bg-red-950",border:"border-red-700",badge:"bg-red-900/80 text-red-300",accent:"text-red-400",glow:"shadow-red-900/20",bar:"bg-red-600",div:"bg-red-800"},
+      "Strategic Research":{bg:"bg-blue-950",border:"border-blue-500",badge:"bg-blue-900 text-blue-200",accent:"text-blue-400",glow:"shadow-blue-900/30",bar:"bg-blue-500",div:"bg-blue-700"},
+      "Financial Crime":{bg:"bg-amber-950",border:"border-amber-500",badge:"bg-amber-900 text-amber-200",accent:"text-amber-400",glow:"shadow-amber-900/30",bar:"bg-amber-500",div:"bg-amber-700"}
+    };
+
+    const BM = {
+      "BM-F":{n:"Fact vs. Assessment Discipline",s:"Fact/Assessment"},
+      "BM-R":{n:"Analytical Rigor",s:"Rigor"},
+      "BM-S":{n:"Consistency & Stability",s:"Stability"}
+    };
+
+    const BM_META = {
+      f:{key:"f",id:"BM-F",name:"Fact vs. Assessment Discipline",short:"Fact/Assessment",source:"MMLU-Pro / SimpleQA"},
+      r:{key:"r",id:"BM-R",name:"Analytical Rigor",short:"Rigor",source:"GPQA-Diamond / ARC"},
+      s:{key:"s",id:"BM-S",name:"Consistency & Stability",short:"Stability",source:"HumanEval / SWE-bench / LCR"}
+    };
+
+    // ─── STATE ─────────────────────────────────────────────────────
+    let state = {
+      tab: 'bank',
+      fieldFilter: 'All',
+      benchmarkFilter: 'All',
+      difficultyFilter: 'All',
+      search: '',
+      expandedCards: {},
+      queryInput: '',
+      selectedModel: 'glm47',
+      calcResult: null
+    };
+
+    // ─── UTILITY FUNCTIONS ──────────────────────────────────────────
+    function filterQuestions() {
+      return Q.filter(q => {
+        if (state.fieldFilter !== 'All' && q.field !== state.fieldFilter) return false;
+        if (state.benchmarkFilter !== 'All' && !q.bm.includes(state.benchmarkFilter)) return false;
+        if (state.difficultyFilter !== 'All' && q.diff !== state.difficultyFilter) return false;
+        if (state.search) {
+          const s = state.search.toLowerCase();
+          return q.question.toLowerCase().includes(s) ||
+                 q.type.toLowerCase().includes(s) ||
+                 q.mission.toLowerCase().includes(s) ||
+                 q.id.toLowerCase().includes(s);
+        }
+        return true;
+      });
+    }
+
+    function getGaugeColor(value) {
+      const p = Math.round(value * 100);
+      if (p >= 70) return 'text-emerald-400';
+      if (p >= 50) return 'text-yellow-400';
+      return 'text-red-400';
+    }
+
+    function getGaugeBgColor(value) {
+      const p = Math.round(value * 100);
+      if (p >= 70) return 'bg-emerald-500';
+      if (p >= 50) return 'bg-yellow-500';
+      return 'bg-red-500';
+    }
+
+    function getBrainConfidenceColor(pct) {
+      if (pct >= 60) return 'bg-emerald-500';
+      if (pct >= 40) return 'bg-yellow-500';
+      return 'bg-red-500';
+    }
+
+    function getScoreColor(v) {
+      if (v >= 85) return 'text-emerald-400';
+      if (v >= 70) return 'text-yellow-400';
+      if (v >= 55) return 'text-orange-400';
+      return 'text-red-400';
+    }
+
+    // ─── RENDER FUNCTIONS ──────────────────────────────────────────
+    function renderGauge(value, label) {
+      const p = Math.round(value * 100);
+      const clr = getGaugeColor(value);
+      const bg = getGaugeBgColor(value);
+      return `
+        <div class="flex items-center gap-2">
+          <div class="w-24 bg-gray-700 rounded-full h-2">
+            <div class="${bg} h-2 rounded-full" style="width: ${p}%"></div>
+          </div>
+          <span class="text-xs font-mono font-bold ${clr}">${p}%</span>
+          <span class="text-xs text-gray-500 truncate">${label}</span>
+        </div>
+      `;
+    }
+
+    function renderCard(q) {
+      const c = FC[q.field];
+      const bp = parseInt(q.brain.pct);
+      const bc = getBrainConfidenceColor(bp);
+      const isOpen = state.expandedCards[q.id] || false;
+
+      let factsPct = parseInt(q.brain.pct);
+      const brainColor = factsPct >= 60 ? 'bg-emerald-500' : factsPct >= 40 ? 'bg-yellow-500' : 'bg-red-500';
+
+      return `
+        <div class="relative" data-card="${q.id}">
+          <div class="h-1 ${c.div} rounded-full mb-6 opacity-50"></div>
+          <div class="bg-gray-900 border ${c.border} rounded-2xl overflow-hidden shadow-lg ${c.glow}">
+            <div class="h-1.5 ${c.bar}"></div>
+            <button class="card-toggle w-full text-left p-5 cursor-pointer hover:bg-gray-800/50 transition-colors" data-id="${q.id}">
+              <div class="flex items-center gap-2 flex-wrap mb-3">
+                <span class="px-3 py-1 text-xs font-bold rounded-full ${c.badge}">${q.field}</span>
+                <span class="px-3 py-1 text-xs font-medium rounded-full bg-gray-800 text-gray-300">${q.type}</span>
+                ${q.diff === 'Hard Case' ? '<span class="px-3 py-1 text-xs font-bold rounded-full bg-red-700/80 text-red-200">HARD CASE</span>' : ''}
+                <div class="flex gap-1 ml-auto">
+                  ${q.bm.map(b => `<span class="px-2 py-0.5 text-xs bg-indigo-900/60 text-indigo-300 rounded font-mono" title="${BM[b]?.n}">${b}</span>`).join('')}
+                </div>
+                <span class="text-sm font-mono text-gray-600">${q.id}</span>
+              </div>
+              <div class="mb-4 p-4 bg-gray-800/60 rounded-xl border border-gray-700">
+                <p class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">The Mission</p>
+                <p class="text-sm text-gray-300 leading-relaxed">${q.mission}</p>
+              </div>
+              <div class="mb-3">
+                <p class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">Intelligence Question</p>
+                <p class="text-base text-white font-medium leading-relaxed">${q.question}</p>
+              </div>
+              <div class="flex items-center gap-4 mt-4 pt-3 border-t border-gray-800">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-gray-500">Brain:</span>
+                  <span class="text-xs font-bold text-gray-300">${q.brain.level}</span>
+                  <div class="w-16 bg-gray-700 rounded-full h-1.5">
+                    <div class="${bc} h-1.5 rounded-full" style="width: ${bp}%"></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-gray-500">AI:</span>
+                  <span class="text-xs font-mono font-bold text-gray-300">${Math.round(q.ai.score * 100)}%</span>
+                </div>
+                <span class="ml-auto text-sm font-semibold ${c.accent}">${isOpen ? '▲ Collapse' : '▼ View Answer'}</span>
+              </div>
+            </button>
+            ${isOpen ? `
+              <div class="border-t-2 border-gray-700 bg-gray-950 p-6 space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div>
+                    <div class="flex items-center gap-3 mb-3">
+                      <div class="w-8 h-8 rounded-lg bg-emerald-900/50 flex items-center justify-center">
+                        <span class="text-emerald-400 font-bold">F</span>
+                      </div>
+                      <h3 class="text-base font-bold text-emerald-400">FACTS</h3>
+                    </div>
+                    <div class="space-y-2">
+                      ${q.facts.map(f => `
+                        <div class="bg-emerald-950/30 border-l-3 border-emerald-600 p-3 rounded-r-lg">
+                          <p class="text-xs text-gray-200 leading-relaxed mb-1">${f.t}</p>
+                          <p class="text-xs text-emerald-700 font-mono">[Source] ${f.s}</p>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-3 mb-3">
+                      <div class="w-8 h-8 rounded-lg bg-violet-900/50 flex items-center justify-center">
+                        <span class="text-violet-400 font-bold">A</span>
+                      </div>
+                      <h3 class="text-base font-bold text-violet-400">ASSESSMENT</h3>
+                    </div>
+                    <div class="mb-4">
+                      <p class="text-xs font-bold uppercase tracking-wider text-orange-400 mb-2">Key Assumptions</p>
+                      <div class="space-y-2">
+                        ${q.assumptions.map(a => `
+                          <div class="bg-orange-950/20 border border-orange-900/40 rounded-lg p-3">
+                            <div class="flex items-start gap-2">
+                              <span class="shrink-0 px-2 py-0.5 rounded text-xs font-bold ${a.c === 'HIGH' ? 'bg-red-900/80 text-red-300' : 'bg-yellow-900 text-yellow-300'}">${a.c}</span>
+                              <p class="text-xs text-gray-200">${a.t}</p>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1 ml-14 italic">Basis: ${a.b}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+                    <div class="bg-violet-950/20 border-l-3 border-violet-500 p-4 rounded-r-lg">
+                      <p class="text-xs text-gray-200 leading-relaxed whitespace-pre-line">${q.assessment}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-sky-950/30 border border-sky-900/40 rounded-xl p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                      <span class="text-sky-400 font-bold text-sm">BRAIN CONFIDENCE</span>
+                      <span class="text-lg font-bold text-sky-300 ml-auto">${q.brain.level}</span>
+                      <span class="text-sm font-mono text-sky-500">(${q.brain.pct})</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                      <div class="${bc} h-2 rounded-full" style="width: ${bp}%"></div>
+                    </div>
+                    <p class="text-xs text-gray-400">${q.brain.why}</p>
+                  </div>
+                  <div class="bg-fuchsia-950/30 border border-fuchsia-900/40 rounded-xl p-4">
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="text-fuchsia-400 font-bold text-sm">AI CONFIDENCE</span>
+                      <span class="text-2xl font-bold font-mono text-fuchsia-300 ml-auto">${Math.round(q.ai.score * 100)}%</span>
+                    </div>
+                    <div class="space-y-2">
+                      ${q.ai.m.map(m => `<div>${renderGauge(m.v, m.n)}</div>`).join('')}
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-teal-950/30 border border-teal-800/50 rounded-xl p-4">
+                  <div class="flex items-center gap-2 mb-2">
+                    <span class="text-teal-400 font-bold text-sm">RECOMMENDATION</span>
+                  </div>
+                  <p class="text-xs text-gray-200 leading-relaxed">${q.rec}</p>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestionBank() {
+      const filtered = filterQuestions();
+      const fields = ['All', ...Object.keys(FC)];
+      const bms = ['All', ...Object.keys(BM)];
+      const diffs = ['All', 'Standard', 'Hard Case'];
+
+      return `
+        <div class="bg-gradient-to-br from-gray-950 via-indigo-950 to-gray-950 border-b border-gray-800">
+          <div class="max-w-6xl mx-auto px-6 py-10">
+            <p class="text-indigo-400 text-xs font-bold uppercase tracking-[0.3em] mb-2">[PRD] Intelligence Models — Analyst Brain</p>
+            <h1 class="text-3xl font-bold text-white mb-2">Intelligence Question Bank</h1>
+            <p class="text-gray-400 text-sm max-w-2xl leading-relaxed">Benchmark evaluation set for SFT training validation across Counter-Terror Threat, Strategic Research, and Financial Crime domains.</p>
+            <div class="flex gap-1 mt-6 bg-gray-900/50 rounded-xl p-1 w-fit">
+              <button class="tab-btn px-5 py-2 rounded-lg text-sm font-medium transition-all ${state.tab === 'bank' ? 'bg-indigo-600 text-white shadow-lg' : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800/50'}" data-tab="bank">Question Bank</button>
+              <button class="tab-btn px-5 py-2 rounded-lg text-sm font-medium transition-all ${state.tab === 'eval' ? 'bg-indigo-600 text-white shadow-lg' : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800/50'}" data-tab="eval">Evaluation</button>
+            </div>
+          </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-6 py-6">
+          <div class="bg-gray-900 rounded-2xl shadow-2xl border border-gray-800 p-5 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div>
+                <label class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1 block">Field</label>
+                <select class="filter-select w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 focus:ring-2 focus:ring-indigo-500 focus:outline-none" data-filter="field">
+                  ${fields.map(f => `<option value="${f}" ${state.fieldFilter === f ? 'selected' : ''}>${f}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1 block">Benchmark</label>
+                <select class="filter-select w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 focus:ring-2 focus:ring-indigo-500 focus:outline-none" data-filter="benchmark">
+                  ${bms.map(b => {
+                    const label = b === 'All' ? 'All' : `${b}: ${BM[b]?.s}`;
+                    return `<option value="${b}" ${state.benchmarkFilter === b ? 'selected' : ''}>${label}</option>`;
+                  }).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1 block">Difficulty</label>
+                <select class="filter-select w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 focus:ring-2 focus:ring-indigo-500 focus:outline-none" data-filter="difficulty">
+                  ${diffs.map(d => `<option value="${d}" ${state.difficultyFilter === d ? 'selected' : ''}>${d}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1 block">Search</label>
+                <input type="text" class="search-input w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-600 focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="Search missions..." value="${state.search}">
+              </div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${filtered.length === 0
+              ? '<div class="text-center py-20 text-gray-600"><p class="text-xl">No missions match current filters.</p></div>'
+              : filtered.map(q => renderCard(q)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEvalTab() {
+      const maxScore = Math.max(...MODELS.map(m => Math.max(m.scores.f, m.scores.r, m.scores.s)));
+      const barW = (v) => `${(v / maxScore) * 100}%`;
+
+      return `
+        <div class="bg-gradient-to-br from-gray-950 via-indigo-950 to-gray-950 border-b border-gray-800">
+          <div class="max-w-6xl mx-auto px-6 py-10">
+            <p class="text-indigo-400 text-xs font-bold uppercase tracking-[0.3em] mb-2">[PRD] Intelligence Models — Analyst Brain</p>
+            <h1 class="text-3xl font-bold text-white mb-2">Intelligence Question Bank</h1>
+            <p class="text-gray-400 text-sm max-w-2xl leading-relaxed">Benchmark evaluation set for SFT training validation across Counter-Terror Threat, Strategic Research, and Financial Crime domains.</p>
+            <div class="flex gap-1 mt-6 bg-gray-900/50 rounded-xl p-1 w-fit">
+              <button class="tab-btn px-5 py-2 rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-gray-200 hover:bg-gray-800/50" data-tab="bank">Question Bank</button>
+              <button class="tab-btn px-5 py-2 rounded-lg text-sm font-medium transition-all bg-indigo-600 text-white shadow-lg" data-tab="eval">Evaluation</button>
+            </div>
+          </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-6 py-6 space-y-8">
+          <div class="bg-gray-900 rounded-2xl border border-gray-800 p-6">
+            <h2 class="text-xl font-bold text-white mb-1">Model Benchmark Comparison</h2>
+            <p class="text-xs text-gray-500 mb-6">Scores mapped from public benchmarks to Intelligence Analysis framework. Sources: MMLU-Pro, GPQA-Diamond, HumanEval, SWE-bench, LCR.</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b border-gray-700">
+                    <th class="text-left py-3 px-2 text-gray-500 font-medium text-xs">Model</th>
+                    ${['f', 'r', 's'].map(k => {
+                      const b = BM_META[k];
+                      return `<th class="text-left py-3 px-2 text-gray-500 font-medium text-xs">${b.id}: ${b.short}<br/><span class="text-gray-700 font-normal">${b.source}</span></th>`;
+                    }).join('')}
+                    <th class="text-left py-3 px-2 text-gray-500 font-medium text-xs">Avg</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${MODELS.map(m => {
+                    const avg = Math.round((m.scores.f + m.scores.r + m.scores.s) / 3 * 10) / 10;
+                    return `
+                      <tr class="border-b border-gray-800 hover:bg-gray-800/30">
+                        <td class="py-3 px-2">
+                          <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full" style="background: ${m.color}"></div>
+                            <span class="font-medium text-gray-200">${m.name}</span>
+                          </div>
+                          <p class="text-xs text-gray-600 mt-0.5">${m.notes}</p>
+                        </td>
+                        ${['f', 'r', 's'].map(k => `
+                          <td class="py-3 px-2">
+                            <div class="flex items-center gap-2">
+                              <div class="w-20 bg-gray-700 rounded-full h-2">
+                                <div class="h-2 rounded-full" style="width: ${barW(m.scores[k])}; background: ${m.color}"></div>
+                              </div>
+                              <span class="font-mono font-bold text-xs ${getScoreColor(m.scores[k])}">${m.scores[k]}</span>
+                            </div>
+                          </td>
+                        `).join('')}
+                        <td class="py-3 px-2"><span class="font-mono font-bold text-sm ${getScoreColor(avg)}">${avg}</span></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 rounded-2xl border border-gray-800 p-6">
+            <h2 class="text-lg font-bold text-white mb-4">Benchmark Visualization</h2>
+            <div class="space-y-6">
+              ${Object.values(BM_META).map(b => `
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">${b.id}: ${b.name}</p>
+                  <div class="space-y-1.5">
+                    ${MODELS.map(m => `
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs text-gray-400 w-24 truncate">${m.name}</span>
+                        <div class="flex-1 bg-gray-800 rounded-full h-4 relative">
+                          <div class="h-4 rounded-full flex items-center justify-end pr-2" style="width: ${barW(m.scores[b.key])}; background: ${m.color}">
+                            <span class="text-xs font-mono font-bold text-white drop-shadow">${m.scores[b.key]}</span>
+                          </div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-gray-900 rounded-2xl border border-gray-800 p-6">
+            <h2 class="text-lg font-bold text-white mb-1">Query Comparison Calculator</h2>
+            <p class="text-xs text-gray-500 mb-4">Enter a free-text intelligence query to estimate how each model would score on our benchmarks based on query complexity and focus area.</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
+              <div class="md:col-span-2">
+                <textarea class="calc-query w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-600 focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-none" rows="3" placeholder="Enter an intelligence query, e.g.: 'Assess whether the procurement pattern indicates a coordinated sanctions evasion network...'">${state.queryInput}</textarea>
+              </div>
+              <div>
+                <label class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-1 block">Model</label>
+                <select class="calc-model w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                  ${MODELS.map(m => `<option value="${m.id}" ${state.selectedModel === m.id ? 'selected' : ''}>${m.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="flex items-end">
+                <button class="calc-btn w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-4 rounded-lg transition-colors text-sm">Analyze Query</button>
+              </div>
+            </div>
+            ${state.calcResult ? `
+              <div class="bg-gray-800 rounded-xl border border-gray-700 p-5 mt-4">
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="text-white font-bold">${state.calcResult.model}</span>
+                  <span class="px-2 py-0.5 rounded text-xs bg-indigo-900 text-indigo-300">Complexity: ${state.calcResult.complexity}</span>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                  ${[{k:'f',label:'BM-F: Fact Discipline',base:state.calcResult.raw.f,adj:state.calcResult.f},{k:'r',label:'BM-R: Analytical Rigor',base:state.calcResult.raw.r,adj:state.calcResult.r},{k:'s',label:'BM-S: Consistency',base:state.calcResult.raw.s,adj:state.calcResult.s}].map(x => `
+                    <div class="text-center">
+                      <p class="text-xs text-gray-500 mb-2">${x.label}</p>
+                      <p class="text-2xl font-bold font-mono ${getScoreColor(x.adj)}">${x.adj}</p>
+                      <p class="text-xs text-gray-600 mt-1">Base: ${x.base} → Adjusted</p>
+                      <div class="w-full bg-gray-700 rounded-full h-2 mt-2">
+                        <div class="h-2 rounded-full bg-indigo-500" style="width: ${x.adj}%"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+                <p class="text-xs text-gray-600 mt-4 italic">Adjustments based on: query length/complexity, presence of fact-checking keywords (BM-F boost), assumption/hypothesis keywords (BM-R boost), consistency/reliability keywords (BM-S boost). Higher complexity queries reduce stability scores.</p>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      const content = state.tab === 'bank' ? renderQuestionBank() : renderEvalTab();
+      app.innerHTML = content + `
+        <div class="bg-gray-950 border-t border-gray-800 text-center py-6 mt-8">
+          <p class="text-xs text-gray-700">Intelligence Question Bank v3.0 — ${Q.length} missions — 3 fields — 3 benchmarks — B2G National-Level Intelligence</p>
+        </div>
+      `;
+      attachEventListeners();
+    }
+
+    function attachEventListeners() {
+      // Tab switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          state.tab = e.target.dataset.tab;
+          render();
+        });
+      });
+
+      if (state.tab === 'bank') {
+        // Card toggling
+        document.querySelectorAll('.card-toggle').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = e.currentTarget.dataset.id;
+            state.expandedCards[id] = !state.expandedCards[id];
+            render();
+          });
+        });
+
+        // Filter changes
+        document.querySelectorAll('.filter-select').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            const filter = e.target.dataset.filter;
+            if (filter === 'field') state.fieldFilter = e.target.value;
+            if (filter === 'benchmark') state.benchmarkFilter = e.target.value;
+            if (filter === 'difficulty') state.difficultyFilter = e.target.value;
+            render();
+          });
+        });
+
+        // Search
+        const searchInput = document.querySelector('.search-input');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            state.search = e.target.value;
+            render();
+          });
+        }
+      } else if (state.tab === 'eval') {
+        // Query input
+        const queryInput = document.querySelector('.calc-query');
+        if (queryInput) {
+          queryInput.addEventListener('input', (e) => {
+            state.queryInput = e.target.value;
+          });
+        }
+
+        // Model selection
+        const modelSelect = document.querySelector('.calc-model');
+        if (modelSelect) {
+          modelSelect.addEventListener('change', (e) => {
+            state.selectedModel = e.target.value;
+          });
+        }
+
+        // Calculate button
+        const calcBtn = document.querySelector('.calc-btn');
+        if (calcBtn) {
+          calcBtn.addEventListener('click', () => {
+            if (!state.queryInput.trim()) return;
+            const m = MODELS.find(x => x.id === state.selectedModel);
+            if (!m) return;
+
+            const words = state.queryInput.toLowerCase().split(/\s+/);
+            const len = words.length;
+            const hasAssume = words.some(w => ["assume", "assumption", "hypothesis", "alternative", "competing"].includes(w));
+            const hasFact = words.some(w => ["fact", "source", "evidence", "citation", "verify", "confirm"].includes(w));
+            const hasConfidence = words.some(w => ["confidence", "reliable", "consistent", "stable", "repeat", "variance"].includes(w));
+
+            let fAdj = hasFact ? 5 : 0;
+            let rAdj = hasAssume ? 5 : 0;
+            let sAdj = hasConfidence ? 5 : 0;
+
+            const complexity = len > 30 ? "High" : len > 15 ? "Medium" : "Low";
+            if (complexity === "High") {
+              fAdj -= 3;
+              rAdj -= 2;
+              sAdj -= 5;
+            } else if (complexity === "Medium") {
+              fAdj -= 1;
+              sAdj -= 2;
+            }
+
+            const cap = (v) => Math.min(99, Math.max(10, Math.round(v)));
+            state.calcResult = {
+              model: m.name,
+              complexity,
+              f: cap(m.scores.f + fAdj),
+              r: cap(m.scores.r + rAdj),
+              s: cap(m.scores.s + sAdj),
+              raw: m.scores
+            };
+            render();
+          });
+        }
+      }
+    }
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
